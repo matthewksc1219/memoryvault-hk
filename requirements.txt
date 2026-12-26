@@ -1,0 +1,4 @@
+Flask>=3.0,<4
+Pillow>=10.0
+segno>=1.6
+gunicorn>=22; sys_platform != "win32"
