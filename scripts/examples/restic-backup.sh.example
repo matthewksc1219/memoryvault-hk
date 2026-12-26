@@ -1,0 +1,11 @@
+#!/bin/sh
+# OPTIONAL example — restic (BSD-2-Clause) is NOT bundled. Install it yourself,
+# review this script, and keep the repository password OFFLINE (never in chat,
+# never inside the backup). Replace all CHANGE_ME values.
+set -eu
+export RESTIC_REPOSITORY="CHANGE_ME:/path/or/sftp/or/s3-bucket"
+export RESTIC_PASSWORD_FILE="$HOME/.config/memoryvault/restic-password"  # chmod 600, offline copy too
+DATA_DIR="CHANGE_ME:/path/to/memoryvault/data"
+restic backup "$DATA_DIR/originals" "$DATA_DIR/memoryvault.db"
+restic forget --keep-daily 7 --keep-weekly 4 --keep-monthly 6 --prune
+restic check

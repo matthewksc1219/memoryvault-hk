@@ -1,0 +1,9 @@
+#!/bin/sh
+# OPTIONAL example — rclone (MIT) with a crypt remote is NOT bundled.
+# Configure the remote + crypt passwords yourself; keep recovery info offline.
+set -eu
+DATA_DIR="CHANGE_ME:/path/to/memoryvault/data"
+REMOTE="CHANGE_ME:crypt-remote/memoryvault"
+rclone copy "$DATA_DIR/originals" "$REMOTE/originals" --checksum
+rclone copy "$DATA_DIR/memoryvault.db" "$REMOTE/"
+rclone check "$DATA_DIR/originals" "$REMOTE/originals" --checksum

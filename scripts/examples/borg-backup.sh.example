@@ -1,0 +1,9 @@
+#!/bin/sh
+# OPTIONAL example — BorgBackup (BSD-3-Clause) is NOT bundled. Review first.
+# Keep the passphrase/repo key offline; losing it can make the backup unreadable.
+set -eu
+export BORG_REPO="CHANGE_ME:/path/to/borg-repo"
+DATA_DIR="CHANGE_ME:/path/to/memoryvault/data"
+borg create --stats "::memoryvault-{now:%Y%m%d-%H%M%S}" "$DATA_DIR/originals" "$DATA_DIR/memoryvault.db"
+borg prune --keep-daily 7 --keep-weekly 4 --keep-monthly 6
+borg check
